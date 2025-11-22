@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>F8Vision Tree - Family Tree Visualization</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000;
+      }
+
+      #app {
+        width: 100%;
+        height: 100%;
+        position: relative;
+      }
+
+      #canvas-container {
+        width: 100%;
+        height: 100%;
+      }
+
+      #info-panel {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        max-width: 300px;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.8);
+        border: 1px solid rgba(100, 200, 255, 0.3);
+        border-radius: 8px;
+        color: #fff;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        opacity: 0;
+        transform: translateX(20px);
+        transition: opacity 0.3s, transform 0.3s;
+        pointer-events: none;
+      }
+
+      #info-panel.visible {
+        opacity: 1;
+        transform: translateX(0);
+        pointer-events: auto;
+      }
+
+      #info-panel h2 {
+        margin-bottom: 10px;
+        color: #7dd3fc;
+        font-size: 1.2em;
+      }
+
+      #info-panel .dates {
+        font-size: 0.9em;
+        color: #94a3b8;
+        margin-bottom: 10px;
+      }
+
+      #info-panel .biography {
+        font-size: 0.85em;
+        line-height: 1.5;
+        color: #e2e8f0;
+      }
+
+      #loading {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: #7dd3fc;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+        font-size: 1.2em;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="canvas-container"></div>
+      <div id="info-panel">
+        <h2 id="person-name"></h2>
+        <div id="person-dates" class="dates"></div>
+        <div id="person-biography" class="biography"></div>
+      </div>
+      <div id="loading">Loading...</div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

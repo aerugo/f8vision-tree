@@ -1,0 +1,7 @@
+family:
+  name: "Simple Family"
+  root:
+    name: "Root Person"
+    children:
+      - name: "Child One"
+      - name: "Child Two"
